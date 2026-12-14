@@ -50,14 +50,14 @@ jobs:
           fi
     
       - name: Checkout broker-app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Clone broker-common into same level
         run: |
           git clone https://github.com/ednexusdata/broker-common.git /home/runner/work/broker-app/broker-common
 
       - name: Setup dotnet
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.x
 
@@ -86,7 +86,7 @@ jobs:
           cp -r "$release_name/." /home/runner/work/broker-app/broker-app/docker/worker/
           
       - name: Publish
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TRIGGERED_TAG }}
           files: "EdNexusData.Broker.Worker*"
@@ -96,17 +96,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: /home/runner/work/broker-app/broker-app/docker/worker
           push: true
@@ -121,7 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
